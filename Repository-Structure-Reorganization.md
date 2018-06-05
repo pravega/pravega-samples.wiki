@@ -12,7 +12,7 @@ As one can easily infer, the complexity and diversity of code samples is potenti
 
 * **Scenarios**: Scenarios are more complex sample applications and their objective is to demonstrate elaborated use-cases (analytics, iot, etc.) using Pravega components. Note that scenarios may have arbitrary dependencies and can be polyglot (i.e., use different Pravega components at the same time). For this reason, scenarios are supposed to be packaged, built and documented as independent sub-projects. 
 
-# Rationale for the Repository Structure Proposal
+# Repository Structure Proposal
 
 We propose to divide the repository into sub-projects (`standalone-examples`, `flink-examples` and `hadoop-examples`) addressed to demonstrate a specific component via _examples_. These packages will pave the way for a first-time user to understand the operation of each component. Also, having the examples decoupled in a per-component basis allows users to focus on the examples of their own interest.
 
