@@ -23,7 +23,7 @@ Given the available code samples, the proposal for a the new structure of `prave
 ```
 pravega-samples
 
-    pravega-client
+    pravega-client-examples
 
         - gettingstarted
         - consolerw
@@ -31,15 +31,15 @@ pravega-samples
         - statesynchronizer
         - streamcuts
 
-    flink-connector
+    flink-connector-examples
         - wordcount
 
-    hadoop-connector
+    hadoop-connector-examples
         - wordcount
 
     scenarios
-        - turbineheatsensor	
-        - turbineheatprocessor
+        - turbine-heat-sensor	
+        - turbine-heat-processor
         - anomaly-detection
 ```
 
