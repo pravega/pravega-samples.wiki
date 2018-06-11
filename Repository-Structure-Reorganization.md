@@ -1,6 +1,8 @@
 # Introduction
 
-This document is intended to promote a constructive discussion on the new structure of `pravega-samples` repository. This effort aims at achieving two main objectives: i) to improve the _accessibility and usability code samples_ for new users, and ii) to provide the community with a _clear guidelines to contribute new code samples_.
+This document is intended to promote a constructive discussion on the new structure of `pravega-samples` repository. This effort aims at achieving two main objectives:
+- To improve the _accessibility and usability code samples_ for new users.
+- To provide the community with a _clear guidelines to contribute new code samples_.
 
 Issues: [Issue81](https://github.com/pravega/pravega-samples/issues/81), [Issue83](https://github.com/pravega/pravega-samples/issues/83)
 
@@ -14,7 +16,7 @@ As one can easily infer, the complexity and diversity of code samples is potenti
 
 # Repository Structure Proposal
 
-We propose to divide the repository into sub-projects (`standalone-examples`, `flink-examples` and `hadoop-examples`) addressed to demonstrate a specific component via _examples_. These packages will pave the way for a first-time user to understand the operation of each component. Also, having the examples decoupled in a per-component basis allows users to focus on the examples of their own interest.
+We propose to divide the repository into sub-projects (`pravega-client-examples`, `flink-connector-examples` and `hadoop-connector-examples`) addressed to demonstrate a specific component via _examples_. These packages will pave the way for a first-time user to understand the operation of each component. Also, having the examples decoupled in a per-component basis allows users to focus on the examples of their own interest.
 
 On the other hand, we also include a _scenarios_ folder that contains more complex applications as sub-projects, which show use-cases exploiting one or multiple Pravega components components. 
 
