@@ -4,8 +4,15 @@ Before describing the release process, it is necessary to understand how this re
 
 In `pravega-samples`, the main branch is `develop`: all the PR requests should target `develop` branch. This differs from other repositories (e.g., `pravega`), where the main branch is `master`. On the other hand, `master` branch in `pravega-samples` mirrors the state of the highest available release. The main reason for this is that we want users cloning this repository to work by default with the most recent release of both `pravega` and the `pravega-*connectors`.
 
-# Bugfix release
-In progress.
+# Preparing the branch 
+Preparing the branch consists of making any necessary changes to the branch you will be working on as part of releasing. There are two possible situations:
+
+- Major release: This is a change to either the first or the middle digit, and it requires a new release branch.
+
+- Bug-fix release: This is a minor release version over an existing release branch
 
 # Major release
+In progress.
+
+# Bugfix release
 In progress.
