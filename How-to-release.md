@@ -12,7 +12,14 @@ Preparing the branch consists of making any necessary changes to the branch you 
 - Bug-fix release: This is a minor release version over an existing release branch
 
 # Major release
-In progress.
+Here we describe the steps to create a major release. Let's assume that the version we want to release is `x.y`.
+
+1. Tag the current commit point of the `develop` branch:
+```git checkout develop
+git tag branch-x.y
+git push origin branch-x.y``` 
+
+(In progress)
 
 # Bugfix release
 In progress.
