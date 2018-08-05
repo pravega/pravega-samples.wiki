@@ -86,9 +86,9 @@ samplesVersion=x.y.z -> x.y.(z+1)
 ```
 For an example, we refer to [this PR](https://github.com/pravega/pravega-samples/pull/140).
 
-3. This is an optional step in the case you want to add some code changes from `develop` branch to `rx.y` branch (not always necessary). In the affirmative case, create a new issue describing the commits from `develop` branch that should be integrated in `rx.y`.
+3. (_Optional_) This is an optional step in the case you want to add some code changes from `develop` branch to `rx.y` branch (not always necessary). In the affirmative case, create a new issue describing the commits from `develop` branch that should be integrated in `rx.y`.
 
-4. (only if previous step is done) Synchronize your `local_fork:r0.3` with `pravega-samples:r0.3` and then perform `git cherry-pick {commit_id}` on all the commits you want to include in this bugfix release. Note that the commit ids should be cherry-picked sequentially from the oldest to the newest, in the case that there are multiple commits to be integrated. Create a new PR from `local_fork:r0.3` targeting `pravega-samples:r0.3` including all the cherry-picked commits.
+4. (_Only if previous step is done_) Synchronize your `local_fork:r0.3` with `pravega-samples:r0.3` and then perform `git cherry-pick {commit_id}` on all the commits you want to include in this bugfix release. Note that the commit ids should be cherry-picked sequentially from the oldest to the newest, in the case that there are multiple commits to be integrated. Create a new PR from `local_fork:r0.3` targeting `pravega-samples:r0.3` including all the cherry-picked commits.
 
 5. After merging the previous PR, tag the current release branch `rx.y` as `vx.y.(z+1)`. Thus, assuming that you are cloning `pravega-samples` (which is where `origin` points to):
 ```
@@ -96,12 +96,19 @@ git tag vx.y.(z+1)
 git push origin vx.y.(z+1)
 ``` 
 
-4) Do github release
+6. Create release candidate on GitHub. On the GitHub repository page, go to releases and create a new draft. Fill out the recently created tag `vx.y.(z+1)` and then fill the title and short release notes.
 
-5) Have another PR to update the gradle.properties of r0.3 branch
-```samplesVersion=0.3.1 -> 0.3.2-SNAPSHOT```
+7. Publish the release candidate from GitHub. Once this is all done, publish the release candidate by clicking on the button on the draft page.
 
-6) Create a PR to update master branch gradle.properties
-```pravegaVersion=0.3.0 -> 0.3.1
-flinkConnectorVersion=0.3.0 -> 0.3.1
-samplesVersion=0.3.0 -> 0.3.1```
+8. (_Optional_) As defined at the beginning of this page, the `pravega-samples:master` branch should reflect the state of the release with highest version number. Therefore, if the bugfix release version is the highest one, then we should mirror the state of `r0.3` in `master`. First, create an issue that describes this task as [this one](https://github.com/pravega/pravega-samples/issues/141).   
+
+9. (_Only if previous step is done_) Create a PR to address the previous issue. One way to approach this is to synchronize your local fork to be sure that you see branch `local_fork:r0.3`. Then, create a PR from `local_fork:r0.3` to `pravega-samples:master`. This will update  `pravega-samples:master` with all the code changed in `r0.3` and the correct release artifact version in `gradle.properties`. You can see an example [here](https://github.com/pravega/pravega-samples/pull/142).
+
+10. Create a new issue to update `r.x.y` branch to increase `samplesVersion` in `gradle.properties`. You can see an example [here](https://github.com/pravega/pravega-samples/issues/143).
+
+11. Create a PR to address the previous issue. This PR should at least update `gradle.properties` of `pravega_samples:rx.y` branch as follows:
+
+```
+samplesVersion=x.y.(z+2)-SNAPSHOT 
+```
+For an example, please have a look at [this PR](https://github.com/pravega/pravega-samples/issues/143).
