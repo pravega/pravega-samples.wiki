@@ -12,7 +12,7 @@ Preparing the branch consists of making any necessary changes to the branch you 
 - _Bug-fix release_: This is a minor release version over an existing release branch
 
 # Major release
-Here we describe the steps to create a major release. Let's assume that the version we want to release is `x.y`.
+Here we describe the steps to create a major release. Let's assume that the version we want to release is `x.y.z`.
 
 1. Tag the current commit point of the `develop` branch:
 ```
@@ -20,6 +20,17 @@ git checkout develop
 git tag branch-x.y
 git push origin branch-x.y
 ``` 
+
+2. Create an issue to update `develop` branch artifacts to the release version. At the moment, the artifacts version in `gradle.properties` should be of the form `x.y.z-*-SNAPSHOT`. This issue should describe the need to change the artifacts to its release form `x.y.x`. For an example, please look this [one](https://github.com/pravega/pravega-samples/issues/125).  
+
+3. Create a PR addressing the previous issue. That is, from your own fork and assuming that your local `your_fork:develop` branch is in sync with `pravega-samples:develop` branch, the PR should update `gradle.properties`:
+```
+pravegaVersion=x.y.z
+flinkConnectorVersion=x.y.z
+samplesVersion=x.y.z
+hadoopConnectorVersion=x.y.z
+```
+For an example, please have a look to [this PR](https://github.com/pravega/pravega-samples/pull/129).
 
 (In progress)
 
