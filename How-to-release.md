@@ -14,7 +14,7 @@ Preparing the branch consists of making any necessary changes to the branch you 
 **Important**: At the moment, the release of `pravega-samples` depends on the release of [`pravega`](https://github.com/pravega/pravega/releases), [`flink-connectors`](https://github.com/pravega/flink-connectors/releases) and [`hadoop-connectors`](https://github.com/pravega/hadoop-connectors/releases). Please, do not start the release process until such dependencies have been released.
 
 ## Major release
-Here we describe the steps to create a major release. Let's assume that the version we want to release is `x.y`.
+Here we describe the steps to create a major release. Let's assume that the version we want to release is `x.y.0`.
 
 1. Tag the current commit point of the `develop` branch:
 ```
