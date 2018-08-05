@@ -104,7 +104,7 @@ git push origin vx.y.(z+1)
 
 9. (_Only if previous step is done_) Create a PR to address the previous issue. One way to approach this is to synchronize your local fork to be sure that you see branch `local_fork:r0.3`. Then, create a PR from `local_fork:r0.3` to `pravega-samples:master`. This will update  `pravega-samples:master` with all the code changed in `r0.3` and the correct release artifact version in `gradle.properties`. You can see an example [here](https://github.com/pravega/pravega-samples/pull/142).
 
-10. Create a new issue to update `r.x.y` branch to increase `samplesVersion` in `gradle.properties`. You can see an example [here](https://github.com/pravega/pravega-samples/issues/143).
+10. Create a new issue to update `pravega-samples:rx.y` branch to increase `samplesVersion` in `gradle.properties`. You can see an example [here](https://github.com/pravega/pravega-samples/issues/143).
 
 11. Create a PR to address the previous issue. This PR should at least update `gradle.properties` of `pravega_samples:rx.y` branch as follows:
 
