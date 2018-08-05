@@ -2,7 +2,7 @@
 
 Before describing the release process, it is necessary to understand how this repository is organized.
 
-In `pravega-samples`, the main branch is `develop`: all the PR requests should target `develop` branch. This differs from other repositories (e.g., `pravega`), where the main branch is `master`. On the other hand, `master` branch in `pravega-samples` mirrors the state of the highest available release. The main reason for this is that we want users cloning this repository to work by default with the most recent release of both `pravega` and the `pravega-*connectors`.
+In `pravega-samples`, the main branch is `develop`: all the PR requests should target `develop` branch. This differs from other repositories (e.g., `pravega`), where the main branch is `master`. On the other hand, `master` branch in `pravega-samples` mirrors the state of the highest available release. The main reason for this is that we want users cloning this repository to work by default with the most recent release of both `pravega` and the `pravega-flink/hadoop-connectors`.
 
 # Preparing the branch 
 Preparing the branch consists of making any necessary changes to the branch you will be working on as part of releasing. There are two possible situations:
@@ -23,7 +23,7 @@ git tag branch-x.y
 git push origin branch-x.y
 ``` 
 
-2. Create an issue to update `develop` branch artifacts to the release version. At the moment, the artifacts version in `gradle.properties` should be of the form `x.y.0-*-SNAPSHOT`. This issue should describe the need to change the artifacts to its release form `x.y.0`. For an example, please look this [one](https://github.com/pravega/pravega-samples/issues/125).  
+2. Create an issue to update `develop` branch artifacts to the release version. At the moment, the artifacts version in `gradle.properties` should be of the form `x.y.0-abc-SNAPSHOT`. This issue should describe the need to change the artifacts to its release form `x.y.0`. For an example, please look this [one](https://github.com/pravega/pravega-samples/issues/125).  
 
 3. Create a PR addressing the previous issue. That is, from your own fork and assuming that your local `your_fork:develop` branch is in sync with `pravega-samples:develop` branch, the PR should update `gradle.properties`:
 ```
@@ -52,13 +52,17 @@ git push origin vx.y.0
 
 9. Create a PR to address the previous issue. One way to approach this is to synchronize your local fork to be sure that you see branch `local_fork:r0.3`. Then, create a PR from `local_fork:r0.3` to `pravega-samples:master`. This will update  `pravega-samples:master` with all the code changed from `develop` and the correct release artifact version in `gradle.properties`. 
 
-10. Create a new issue to update `develop` branch to the artifacts for the new major version to come.
+10. Create a new issue to update `develop` branch to the artifacts for the new major version to come. You can see an example [here](https://github.com/pravega/pravega-samples/issues/130).
 
 11. Create a PR to address the previous issue. This PR should at least update `gradle.properties` of `pravega_samples:develop` branch as follows:
-`samplesVersion=x.(y+1).0-SNAPSHOT` 
+
+```
+samplesVersion=x.(y+1).0-SNAPSHOT 
 or 
-`samplesVersion=(x+1).0.0-SNAPSHOT` 
-Depending on the number of the new major release to come.
+samplesVersion=(x+1).0.0-SNAPSHOT
+```
+
+Depending on the new version number to come.
 
 Moreover, normally the artifact from the other projects would have been updated as well. For this reason, we can update the snapshot version for the Pravega components as follows (assuming new version is `x.(y+1).0`):
 ```
