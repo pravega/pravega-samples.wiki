@@ -13,7 +13,7 @@ Preparing the branch consists of making any necessary changes to the branch you 
 
 **Important**: At the moment, the release of `pravega-samples` depends on the release of [`pravega`](https://github.com/pravega/pravega/releases), [`flink-connectors`](https://github.com/pravega/flink-connectors/releases) and [`hadoop-connectors`](https://github.com/pravega/hadoop-connectors/releases). Please, do not start the release process until such dependencies have been released.
 
-# Major release
+## Major release
 Here we describe the steps to create a major release. Let's assume that the version we want to release is `x.y`.
 
 1. Tag the current commit point of the `develop` branch:
@@ -72,5 +72,36 @@ hadoopConnectorVersion=x.(y+1).0-abc-SNAPSHOT
 ```
 The actual artifact id (`x.(y+1).0-abc-SNAPSHOT`) is available in the [Pravega jFrog repository](https://oss.jfrog.org/jfrog-dependencies/io/pravega/) where snapshots are published. Please, check the most recent version to correctly set these values for each artifact. 
 
-# Bugfix release
-In progress.
+## Bugfix release
+
+In a bugfix release, we work on top of the release branch created in a previous major release `rx.y`. The objective is to update the existing branch to a new tag `vx.y.(z+1)` and cherry-pick changed from `develop` branch in the case it is necessary. The steps are the following:
+ 
+1. Create an issue to update `gradle.properties` in branch `rx.y` from `x.y.z` to `x.y.(z+1)`. For an example, please look at [this issue](https://github.com/pravega/pravega-samples/issues/139).
+
+2. Create a PR addressing the previous issue and update `gradle.properties`:
+```
+pravegaVersion=x.y.z -> x.y.(z+1)
+flinkConnectorVersion=x.y.z -> x.y.(z+1)
+samplesVersion=x.y.z -> x.y.(z+1)
+```
+For an example, we refer to [this PR](https://github.com/pravega/pravega-samples/pull/140).
+
+3. This is an optional step in the case you want to add some code changes from `develop` branch to `rx.y` branch (not always necessary). In the affirmative case, create a new issue describing the commits from `develop` branch that should be integrated in `rx.y`.
+
+4. (only if previous step is done) Synchronize your `local_fork:r0.3` with `pravega-samples:r0.3` and then perform `git cherry-pick {commit_id}` on all the commits you want to include in this bugfix release. Note that the commit ids should be cherry-picked sequentially from the oldest to the newest, in the case that there are multiple commits to be integrated. Create a new PR from `local_fork:r0.3` targeting `pravega-samples:r0.3` including all the cherry-picked commits.
+
+5. After merging the previous PR, tag the current release branch `rx.y` as `vx.y.(z+1)`. Thus, assuming that you are cloning `pravega-samples` (which is where `origin` points to):
+```
+git tag vx.y.(z+1)
+git push origin vx.y.(z+1)
+``` 
+
+4) Do github release
+
+5) Have another PR to update the gradle.properties of r0.3 branch
+```samplesVersion=0.3.1 -> 0.3.2-SNAPSHOT```
+
+6) Create a PR to update master branch gradle.properties
+```pravegaVersion=0.3.0 -> 0.3.1
+flinkConnectorVersion=0.3.0 -> 0.3.1
+samplesVersion=0.3.0 -> 0.3.1```
