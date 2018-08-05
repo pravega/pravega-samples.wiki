@@ -88,7 +88,7 @@ For an example, we refer to [this PR](https://github.com/pravega/pravega-samples
 
 3. (_Optional_) This is an optional step in the case you want to add some code changes from `develop` branch to `rx.y` branch (not always necessary). In the affirmative case, create a new issue describing the commits from `develop` branch that should be integrated in `rx.y`.
 
-4. (_Only if previous step is done_) Synchronize your `local_fork:r0.3` with `pravega-samples:r0.3` and then perform `git cherry-pick {commit_id}` on all the commits you want to include in this bugfix release. Note that the commit ids should be cherry-picked sequentially from the oldest to the newest, in the case that there are multiple commits to be integrated. Create a new PR from `local_fork:r0.3` targeting `pravega-samples:r0.3` including all the cherry-picked commits.
+4. (_Only if previous step is done_) Synchronize your `local_fork:r0.3` with `pravega-samples:r0.3` and then perform `git cherry-pick {commit_id}` on all the commits you want to include in this bugfix release from `pravega-samples:develop`. Note that the commit ids should be cherry-picked sequentially from the oldest to the newest, in the case that there are multiple commits to be integrated. Create a new PR from `local_fork:r0.3` targeting `pravega-samples:r0.3` including all the cherry-picked commits.
 
 5. After merging the previous PR, tag the current release branch `rx.y` as `vx.y.(z+1)`. Thus, assuming that you are cloning `pravega-samples` (which is where `origin` points to):
 ```
