@@ -2,7 +2,7 @@
 
 Before describing the release process, it is necessary to understand how this repository is organized.
 
-In `pravega-samples`, the main branch is `develop`: all the pull requests with new code changes should target `develop` branch. This differs from other repositories (e.g., `pravega`), where the main branch is `master`. On the other hand, `master` branch in `pravega-samples` mirrors the state of the highest available release. The main reason for this is that we want users cloning this repository to work by default with the most recent release of both `pravega` and the `pravega-flink/hadoop-connectors`.
+In `pravega-samples`, the main branch is `dev`: all the pull requests with new code changes should target `dev` branch. This differs from other repositories (e.g., `pravega`), where the main branch is `master`. On the other hand, `master` branch in `pravega-samples` mirrors the state of the highest available release. The main reason for this is that we want users cloning this repository to work by default with the most recent release of both `pravega` and the `pravega-flink/hadoop-connectors`.
 
 # Preparing the branch 
 Preparing the branch consists of making any necessary changes to the branch you will be working on as part of releasing. There are two possible situations:
@@ -16,16 +16,16 @@ Preparing the branch consists of making any necessary changes to the branch you 
 ## Major release
 Here we describe the steps to create a major release. Let's assume that the version we want to release is `x.y.0`.
 
-1. Tag the current commit point of the `develop` branch:
+1. Tag the current commit point of the `dev` branch:
 ```
-git checkout develop
+git checkout dev
 git tag branch-x.y
 git push origin branch-x.y
 ``` 
 
-2. Create an issue to update `develop` branch artifacts to the release version. At the moment, the artifacts version in `gradle.properties` should be of the form `x.y.0-abc-SNAPSHOT`. This issue should describe the need to change the artifacts to its release form `x.y.0`. For an example, please look this [one](https://github.com/pravega/pravega-samples/issues/125).  
+2. Create an issue to update `dev` branch artifacts to the release version. At the moment, the artifacts version in `gradle.properties` should be of the form `x.y.0-abc-SNAPSHOT`. This issue should describe the need to change the artifacts to its release form `x.y.0`. For an example, please look this [one](https://github.com/pravega/pravega-samples/issues/125).  
 
-3. Create a PR addressing the previous issue. That is, from your own fork and assuming that your local `your_fork:develop` branch is in sync with `pravega-samples:develop` branch, the PR should update `gradle.properties`:
+3. Create a PR addressing the previous issue. That is, from your own fork and assuming that your local `your_fork:dev` branch is in sync with `pravega-samples:dev` branch, the PR should update `gradle.properties`:
 ```
 pravegaVersion=x.y.0
 flinkConnectorVersion=x.y.0
@@ -50,11 +50,11 @@ git push origin vx.y.0
 
 8. At the beginning of this page, we mentioned that the `pravega-samples:master` branch should reflect the state of the release with the highest number. As this is a major release, this must be the highest release number. Therefore, we need to create an issue to merge the release branch `rx.y` into `master`. 
 
-9. Create a PR to address the previous issue. One way to approach this is to synchronize your local fork to be sure that you see branch `local_fork:r0.3`. Then, create a PR from `local_fork:r0.3` to `pravega-samples:master`. This will update  `pravega-samples:master` with all the code changed from `develop` and the correct release artifact version in `gradle.properties`. 
+9. Create a PR to address the previous issue. One way to approach this is to synchronize your local fork to be sure that you see branch `local_fork:r0.3`. Then, create a PR from `local_fork:r0.3` to `pravega-samples:master`. This will update  `pravega-samples:master` with all the code changed from `dev` and the correct release artifact version in `gradle.properties`. 
 
-10. Create a new issue to update `develop` branch to the artifacts for the new major version to come. You can see an example [here](https://github.com/pravega/pravega-samples/issues/130).
+10. Create a new issue to update `dev` branch to the artifacts for the new major version to come. You can see an example [here](https://github.com/pravega/pravega-samples/issues/130).
 
-11. Create a PR to address the previous issue. This PR should at least update `gradle.properties` of `pravega_samples:develop` branch as follows:
+11. Create a PR to address the previous issue. This PR should at least update `gradle.properties` of `pravega_samples:dev` branch as follows:
 
 ```
 samplesVersion=x.(y+1).0-SNAPSHOT 
@@ -74,7 +74,7 @@ The actual artifact id (`x.(y+1).0-abc-SNAPSHOT`) is available in the [Pravega j
 
 ## Bugfix release
 
-In a bugfix release, we work on top of the release branch created in a previous major release `rx.y`. The objective is to update the existing branch to a new tag `vx.y.(z+1)` and cherry-pick changed from `develop` branch in the case it is necessary. The steps are the following:
+In a bugfix release, we work on top of the release branch created in a previous major release `rx.y`. The objective is to update the existing branch to a new tag `vx.y.(z+1)` and cherry-pick changed from `dev` branch in the case it is necessary. The steps are the following:
  
 1. Create an issue to update `gradle.properties` in branch `rx.y` from `x.y.z` to `x.y.(z+1)`. For an example, please look at [this issue](https://github.com/pravega/pravega-samples/issues/139).
 
@@ -86,9 +86,9 @@ samplesVersion=x.y.z -> x.y.(z+1)
 ```
 For an example, we refer to [this PR](https://github.com/pravega/pravega-samples/pull/140).
 
-3. (_Optional_) This is an optional step in the case you want to add some code changes from `develop` branch to `rx.y` branch (not always necessary). In the affirmative case, create a new issue describing the commits from `develop` branch that should be integrated in `rx.y`.
+3. (_Optional_) This is an optional step in the case you want to add some code changes from `dev` branch to `rx.y` branch (not always necessary). In the affirmative case, create a new issue describing the commits from `dev` branch that should be integrated in `rx.y`.
 
-4. (_Only if previous step is done_) Synchronize your `local_fork:r0.3` with `pravega-samples:r0.3` and then perform `git cherry-pick {commit_id}` on all the commits you want to include in this bugfix release from `pravega-samples:develop`. Note that the commit ids should be cherry-picked sequentially from the oldest to the newest, in the case that there are multiple commits to be integrated. Create a new PR from `local_fork:r0.3` targeting `pravega-samples:r0.3` including all the cherry-picked commits.
+4. (_Only if previous step is done_) Synchronize your `local_fork:r0.3` with `pravega-samples:r0.3` and then perform `git cherry-pick {commit_id}` on all the commits you want to include in this bugfix release from `pravega-samples:dev`. Note that the commit ids should be cherry-picked sequentially from the oldest to the newest, in the case that there are multiple commits to be integrated. Create a new PR from `local_fork:r0.3` targeting `pravega-samples:r0.3` including all the cherry-picked commits.
 
 5. After merging the previous PR, tag the current release branch `rx.y` as `vx.y.(z+1)`. Thus, assuming that you are cloning `pravega-samples` (which is where `origin` points to):
 ```
