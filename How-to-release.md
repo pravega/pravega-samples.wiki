@@ -50,7 +50,7 @@ git push origin vx.y.0
 
 8. At the beginning of this page, we mentioned that the `pravega-samples:master` branch should reflect the state of the release with the highest number. As this is a major release, this must be the highest release number. Therefore, we need to create an issue to merge the release branch `rx.y` into `master`. 
 
-9. Create a PR to address the previous issue. One way to approach this is to synchronize your local fork to be sure that you see branch `local_fork:r0.3`. Then, create a PR from `local_fork:r0.3` to `pravega-samples:master`. This will update  `pravega-samples:master` with all the code changed from `dev` and the correct release artifact version in `gradle.properties`. 
+9. Create a PR to address the previous issue. One way to approach this is to synchronize your local fork to be sure that you see branch `local_fork:r0.3`. Then, create a PR from `local_fork:r0.3` to `pravega-samples:master`. This will update  `pravega-samples:master` with all the code changed from `dev` and the correct release artifact version in `gradle.properties`. *Very important:* We want to keep the same history of commits in `dev` and `master`. For this reason, when merging the changes from `dev` to `master`, do it with the `MERGE COMMIT` option (if you do `SQUASH AND MERGE`, all the ids for the commits will differ between `master` and `dev`, and this will make impossible to merge again changes from `dev` to `master` cleanly).
 
 10. Create a new issue to update `dev` branch to the artifacts for the new major version to come. You can see an example [here](https://github.com/pravega/pravega-samples/issues/130).
 
