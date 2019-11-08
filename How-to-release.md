@@ -11,7 +11,7 @@ Preparing the branch consists of making any necessary changes to the branch you 
 
 - _Bug-fix release_: This is a minor release version over an existing release branch
 
-**Important**: At the moment, the release of `pravega-samples` depends on the release of [`pravega`](https://github.com/pravega/pravega/releases), [`flink-connectors`](https://github.com/pravega/flink-connectors/releases) and [`hadoop-connectors`](https://github.com/pravega/hadoop-connectors/releases). Please, do not start the release process until such dependencies have been released.
+**Important**: At the moment, the release of `pravega-samples` depends on the release of [`pravega`](https://github.com/pravega/pravega/releases), [`flink-connectors`](https://github.com/pravega/flink-connectors/releases), [`hadoop-connectors`](https://github.com/pravega/hadoop-connectors/releases), and [`pravega-keycloak`](https://github.com/pravega/pravega-keycloak). Please, do not start the release process until such dependencies have been released.
 
 ## Major release
 Here we describe the steps to create a major release. Let's assume that the version we want to release is `x.y.0`.
@@ -28,6 +28,7 @@ git push origin branch-x.y
 3. Create a PR addressing the previous issue. That is, from your own fork and assuming that your local `your_fork:dev` branch is in sync with `pravega-samples:dev` branch, the PR should update `gradle.properties`:
 ```
 pravegaVersion=x.y.0
+pravegaKeycloakVersion=x.y.0
 flinkConnectorVersion=x.y.0
 samplesVersion=x.y.0
 hadoopConnectorVersion=x.y.0
@@ -67,6 +68,7 @@ Depending on the new version number to come.
 Moreover, normally the artifact from the other projects would have been updated as well. For this reason, we can update the snapshot version for the Pravega components as follows (assuming new version is `x.(y+1).0`):
 ```
 pravegaVersion=x.(y+1).0-abc-SNAPSHOT
+pravegaKeycloakVersion=x.(y+1).0-abc-SNAPSHOT
 flinkConnectorVersion=x.(y+1).0-abc-SNAPSHOT
 hadoopConnectorVersion=x.(y+1).0-abc-SNAPSHOT
 ```
@@ -81,6 +83,7 @@ In a bugfix release, we work on top of the release branch created in a previous 
 2. Create a PR addressing the previous issue and update `gradle.properties`:
 ```
 pravegaVersion=x.y.z -> x.y.(z+1)
+pravegaKeycloakVersion=x.y.z -> x.y.(z+1)
 flinkConnectorVersion=x.y.z -> x.y.(z+1)
 samplesVersion=x.y.z -> x.y.(z+1)
 ```
