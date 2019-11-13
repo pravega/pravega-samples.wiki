@@ -39,6 +39,7 @@ For an example, please have a look to [this PR](https://github.com/pravega/prave
 
 5. Address the previous issue by creating a release branch and tagging it:
 ```
+git pull
 git checkout -b rx.y
 git push origin rx.y
 git checkout rx.y
